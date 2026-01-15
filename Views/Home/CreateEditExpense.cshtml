@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewData["Title"] = "CreateEditExpense";
+}
+
+@model SpendSmart.Models.Expense
+    
+<div class="text-center">
+    <h1 class="display-4">Welcome to Create/Edit</h1>
+   
+</div>
+
+<form asp-action="CreateEditExpenseForm" asp-controller="Home">
+    
+    <input hidden class="form-control" type ="number" placeholder="0" asp-for="Id"/>
+    <label class="mt-4">Value Php</label>
+    <div class="form-group">
+        <label asp-for="Value" class="control-label"></label>
+        <input class="form-control" type="number" placeholder="0.00" asp-for="Value" />
+        <span asp-validation-for="Value" class="text-danger"></span>
+    </div>
+ 
+    <div class="form-group">
+        <label asp-for="Description" class="control-label"></label>
+        <input class="form-control" type="text" placeholder="Add a Description" asp-for="Description" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+   
+
+    <button class=" btn btn-primary mt-4" type="submit"> Confirm </button>
+</form>
